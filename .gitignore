@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+.DS_Store
+.env
+frontend/vendor/
+
+# Shell history written by an older zsh integration; never commit it.
+.zsh_history

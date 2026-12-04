@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tolmach</title>
+  <link rel="stylesheet" href="vendor/xterm.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="side-head">
+        <input id="search" type="search" placeholder="Search sessions…" autocomplete="off">
+      </div>
+      <div id="session-list"></div>
+      <div class="side-foot">
+        <button id="btn-new-host" title="Add an SSH host">+ Host</button>
+        <button id="btn-import" title="Import hosts from ~/.ssh/config">Import</button>
+        <button id="btn-snippets" title="Saved commands">Snippets</button>
+        <button id="btn-settings" title="Settings (⌘,)">⚙</button>
+      </div>
+    </aside>
+    <div class="resizer" data-side="sidebar"></div>
+
+    <main id="main">
+      <header id="term-head">
+        <span id="head-title" title="Double-click to rename"></span>
+        <span id="head-env" class="badge" hidden></span>
+        <span id="head-private" class="badge" hidden>private</span>
+        <span id="head-cwd"></span>
+        <span class="spacer"></span>
+        <button id="btn-resume" hidden>Resume</button>
+        <button id="btn-close" title="Close session (⌘W)" hidden>Close</button>
+        <button id="btn-ai" title="Toggle assistant (⌘I)">AI</button>
+      </header>
+      <div id="find-bar" hidden>
+        <input id="find-input" placeholder="Find in terminal…" autocomplete="off">
+        <button id="find-prev">↑</button><button id="find-next">↓</button><button id="find-close">✕</button>
+      </div>
+      <div id="terminals"></div>
+      <div id="empty" hidden>
+        <p>No session is open.</p>
+        <button id="btn-empty-new">New local session</button>
+      </div>
+    </main>
+
+    <div class="resizer" data-side="chat"></div>
+    <aside id="chat">
+      <div class="chat-head">
+        <span id="chat-model" title="Model"></span>
+        <span class="spacer"></span>
+        <button id="chat-request" title="Show exactly what was last sent to the model">Last request</button>
+      </div>
+      <div id="chat-log"></div>
+      <div id="chat-attachments"></div>
+      <div class="chat-input">
+        <textarea id="chat-text" rows="2" placeholder="How can I help with this server?"></textarea>
+        <div class="chat-buttons">
+          <button id="chat-attach" title="Attach the text selected in the terminal">+ Selection</button>
+          <span id="chat-usage"></span>
+          <span class="spacer"></span>
+          <button id="chat-stop" hidden>Stop</button>
+          <button id="chat-send" class="primary" title="Send (Enter)">↑</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <div id="overlay-root"></div>
+
+  <script src="vendor/xterm.js"></script>
+  <script src="vendor/addon-fit.js"></script>
+  <script src="vendor/addon-search.js"></script>
+  <script src="vendor/addon-web-links.js"></script>
+  <script src="vendor/marked.js"></script>
+  <script src="vendor/purify.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
