@@ -168,3 +168,7 @@ docs/         design spec and implementation plan (in Russian)
   package to hand to someone else yet.
 
 Design documents (in Russian): [docs/SPEC.md](docs/SPEC.md), [docs/PLAN.md](docs/PLAN.md).
+
+## License
+
+[MIT](LICENSE)

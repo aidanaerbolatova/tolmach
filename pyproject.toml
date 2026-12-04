@@ -3,6 +3,8 @@ name = "tolmach"
 version = "0.1.0"
 description = "A macOS terminal with session history and a built-in AI assistant"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
 dependencies = [
     "aiosqlite>=0.22.1",
